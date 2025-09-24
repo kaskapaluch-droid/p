@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MatPanda — prosta platformówka</title>
+  <style>
+    :root { --bg1:#e0f2fe; --bg2:#d1fae5; --green:#059669; --panel:#ffffff; --ink:#0f172a; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; height:100%; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: linear-gradient(#eff6ff,#ecfeff); }
+    .wrap { min-height:100%; display:flex; flex-direction:column; align-items:center; }
+    header { width: min(1100px, 100%); padding: 16px; display:flex; justify-content:space-between; align-items:center; }
+    h1 { margin:0; font-size: clamp(18px, 2vw, 24px); display:flex; align-items:center; gap:8px; }
+    .icon { width:32px; height:32px; }
+    .hud { width: min(1100px, 100%); padding: 0 16px 8px; display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; }
+    .stat, .hearts { background: rgba(255,255,255,.8); border:1px solid #d1d5db; border-radius:16px; padding:10px 12px; display:flex; align-items:center; gap:10px; }
+    .hearts span { font-size:18px; }
+    .record { margin-left:auto; color:#6b7280; font-size:12px; }
+    .stage { position:relative; width: min(900px, 96vw); aspect-ratio:16/9; border-radius:24px; overflow:hidden; border:1px solid #cbd5e1; background: linear-gradient(var(--bg1),var(--bg2)); }
+    .ground { position:absolute; left:0; right:0; bottom:0; height:6px; background:#047857; }
+    .platform { position:absolute; background:#065f46; border:1px solid #064e3b; border-radius:5px; }
+    .token { position:absolute; width:40px; height:40px; border-radius:999px; background:#fff; border:2px solid #065f46; display:flex; align-items:center; justify-content:center; font-weight:800; }
+    .panda { position:absolute; width:56px; height:52px; }
+    .controls { margin-top: 10px; width:min(900px, 96vw); display:flex; justify-content:space-between; padding:0 8px 12px; }
+    .btn { user-select:none; -webkit-user-select:none; touch-action:none; min-width:88px; padding:14px 18px; font-weight:800; font-size:18px; border-radius:16px; border:1px solid #cbd5e1; background:#fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .toast { position:absolute; z-index:50; padding:6px 10px; border-radius:12px; background:#059669; color:#fff; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+    .eq { position:absolute; z-index:20; left:12px; top:10px; font-weight:900; background:rgba(255,255,255,.85); border-radius:12px; border:1px solid #e5e7eb; padding:6px 10px; font-size: clamp(16px, 2.5vw, 22px); }
+    .panel { margin-top: 8px; display:flex; gap:10px; }
+    .start { background:#059669; color:#fff; }
+    footer { color:#6b7280; font-size:12px; padding: 16px; }
+    .mute { background:#fff; }
+    @media (min-width: 720px) { .hud { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="icon" aria-hidden="true">${PANDA_SVG}</span> MatPanda — prosta platformówka</h1>
+    <div class="panel">
+      <button id="mute" class="btn mute" aria-label="mute/unmute">🔊</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="stat" id="scoreBox"><strong>Wynik:</strong> <span id="score">0</span></div>
+    <div class="stat"><strong>Seria:</strong> <span id="streak">0</span></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="stat" style="justify-content:flex-end;"><span class="record">Rekord: <span id="best">0</span></span></div>
+  </div>
+
+  <div class="stage" id="stage" tabindex="0" aria-label="pole gry">
+    <div class="eq" id="eq"></div>
+    <div class="ground"></div>
+    <!-- dynamic content here -->
+  </div>
+
+  <div class="controls">
+    <div>
+      <button class="btn" id="leftBtn">◀</button>
+      <button class="btn" id="rightBtn">▶</button>
+    </div>
+    <button class="btn" id="jumpBtn" style="min-width:140px;">JUMP</button>
+  </div>
+
+  <div class="panel">
+    <button class="btn start" id="startBtn">Start</button>
+    <button class="btn" id="reshuffleBtn">Nowy układ</button>
+  </div>
+
+  <footer>© <span id="year"></span> MatPanda — dla Kaśki 🐼</footer>
+</div>
+
+<script>
+${PANDA_SVG_FUNC}
+</script>
+<script src="./game.js"></script>
+</body>
+</html>
